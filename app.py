@@ -89,14 +89,8 @@ elif st.session_state["stage"] == 2:
         progress_bar.progress((i) / total, text=f"Translating {i+1}/{total}...")
         status_text.text(f"Source: {source_text[:60]}...")
 
-        agent.state = {
-            "source_text": None, "tm_match": None, "glossary_hits": None,
-            "initial_translation": None, "quality_issues": None,
-            "final_translation": None, "iterations": 0, "status": None,
-        }
-
         try:
-            result = agent.run(source_text)
+            result = agent.run(source_text, task_id=sid)
             audit_result = audit_translation(source_text, result["final_translation"])
             result.update(audit_result)
         except Exception as e:
@@ -177,8 +171,8 @@ elif st.session_state["stage"] == 3:
 
             st.session_state["review_stats"] = {
                 "total": stats["total"],
-                "approved": stats["approved"],
-                "approval_rate": stats["approval_rate"],
+                "publishable": stats["publishable"],
+                "acceptable_rate": stats["acceptable_rate"],
                 "tm_writes": tm_writes,
             }
             st.session_state["stage"] = 4
@@ -197,8 +191,8 @@ elif st.session_state["stage"] == 4:
     stats = st.session_state["review_stats"]
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Total", stats["total"])
-    col2.metric("Approved", stats["approved"])
-    col3.metric("Approval Rate", stats["approval_rate"])
+    col2.metric("Publishable", stats["publishable"])
+    col3.metric("Acceptable Rate", stats["acceptable_rate"])
     col4.metric("Written to TM", stats["tm_writes"])
 
     # Download button

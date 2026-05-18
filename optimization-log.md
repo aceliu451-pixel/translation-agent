@@ -391,6 +391,201 @@ Note: reviewer applied stricter labeling in this round. Aggregate metrics are no
 
 ---
 
+## Productization Iteration 1 — document workflow and ROI baseline
+
+### Iteration goal
+
+Move beyond sentence-level translation by adding Markdown document handling and a business-facing ROI report.
+
+### Iteration files changed
+
+- `document_translate.py`
+- `roi_report.py`
+- `docs/business-roadmap.md`
+- `eval/roi-report.md`
+- `tests/test_document_translate.py`
+- `tests/test_roi_report.py`
+- `README.md`
+
+### Iteration changes made
+
+- Added block-level Markdown translation while protecting code fences, tables, images, link references, and basic HTML lines
+- Added optional per-block JSONL logging
+- Added ROI calculation from human review labels
+- Added a business roadmap for document workflow, terminology assets, review workbench, and production validation
+
+### Iteration metric snapshot
+
+ROI report generated from `output/holdout_translated.csv`:
+
+- reviewed rows: 23 / 25
+- zero-edit rate: 56.5%
+- acceptable rate: 73.9%
+- needs-fix rate: 26.1%
+- manual baseline: $3,000.00
+- AI workflow total: $1,617.39
+- monthly savings: $1,382.61
+- ROI: 85.5%
+- test snapshot: 12 passed
+
+### Iteration interpretation
+
+The project can now be discussed as a workflow with measurable cost impact, not only as a translation script.
+
+### Iteration remaining issues
+
+- Markdown handling is block-level and does not yet preserve full document-level context
+- ROI still depends on assumptions and reviewed-label quality
+
+### Iteration next move
+
+- Validate ROI on a real production batch
+- Track actual human review time per item
+
+---
+
+## Productization Iteration 2 — structured terminology assets
+
+### Iteration goal
+
+Turn scattered terminology files into an auditable terminology asset with explicit review status.
+
+### Iteration files changed
+
+- `tools/term_assets.py`
+- `build_termbase.py`
+- `config/structured_termbase.json`
+- `data/term_review_queue.csv`
+- `tools/term_lookup.py`
+- `tests/test_term_assets.py`
+- `README.md`
+- `docs/business-roadmap.md`
+
+### Iteration changes made
+
+- Merged `data/glossary.json` and `config/termbase.json` into `config/structured_termbase.json`
+- Added structured fields: `preferred`, `forbidden`, `domain`, `confidence`, `review_status`, `source`, `case_sensitive`
+- Extracted `[待确认]` terms into `data/term_review_queue.csv`
+- Queued medium/low-confidence automatic term lookups for human confirmation
+
+### Iteration metric snapshot
+
+- structured termbase terms: 133
+- pending review terms: 7
+- test snapshot: 15 passed
+
+### Iteration interpretation
+
+Terminology is now managed as an asset rather than a loose prompt input. Uncertain terms are visible and reviewable.
+
+### Iteration remaining issues
+
+- `structured_termbase.json` is generated but not yet the single runtime source of truth
+- no promotion flow yet from `term_review_queue.csv` back into confirmed terminology
+
+### Iteration next move
+
+- Add a confirmation/promote script for pending terms
+- Switch glossary injection and QAGuard to read from structured termbase first
+
+---
+
+## Productization Iteration 3 — document profile node
+
+### Iteration goal
+
+Make translation and QA aware of document type so output style can vary by use case.
+
+### Iteration files changed
+
+- `document_profile.py`
+- `agent.py`
+- `prompts/translate.py`
+- `prompts/quality_check.py`
+- `main.py`
+- `eval_holdout.py`
+- `document_translate.py`
+- `tests/test_document_profile.py`
+- `README.md`
+
+### Iteration changes made
+
+- Added `DocumentProfile` with `doc_type`, `tone`, `style_rules`, `risk_level`, `confidence`, and `source`
+- Added rule-based classification for `concept`, `how_to_guide`, `api_reference`, `warning_notice`, and `release_note`
+- Injected profile into translation and QA prompts
+- Added profile metadata to output CSV and Markdown block logs
+- Added manual override via `--doc-type`
+
+### Iteration metric snapshot
+
+- test snapshot: 21 passed
+- sample check: `注意：删除后无法恢复。` classified as `warning_notice`
+
+### Iteration interpretation
+
+The pipeline now has a style-control layer before translation, reducing reliance on a one-size-fits-all prompt.
+
+### Iteration remaining issues
+
+- classification rules were initially embedded in Python
+- style impact on actual translation quality still needs A/B validation
+
+### Iteration next move
+
+- Move profile rules into config
+- Build an offline evaluation set for document-type classification
+
+---
+
+## Productization Iteration 4 — configurable style profiles and offline evaluation
+
+### Iteration goal
+
+Make document-type behavior configurable and measurable without model calls.
+
+### Iteration files changed
+
+- `config/style_profiles.json`
+- `document_profile.py`
+- `input/style_profile_cases.csv`
+- `eval_style_profiles.py`
+- `eval/style-profile-report.md`
+- `tests/test_eval_style_profiles.py`
+- `tests/test_document_profile.py`
+- `README.md`
+
+### Iteration changes made
+
+- Moved document-type keywords, tones, risk levels, and style rules into `config/style_profiles.json`
+- Added config validation and fallback defaults
+- Added a 15-case offline evaluation set
+- Added `eval_style_profiles.py` to generate a Markdown report
+- Fixed a warning-notice miss by adding `无法恢复` as a risk keyword
+
+### Iteration metric snapshot
+
+- total cases: 15
+- matched: 15
+- style-profile accuracy: 100.0%
+- test snapshot: 23 passed
+
+### Iteration interpretation
+
+The document-profile node is now reviewable and tunable. The 100% result applies only to the small curated evaluation set, but it proves the mechanism is testable.
+
+### Iteration remaining issues
+
+- evaluation set is small and synthetic
+- no A/B translation-quality comparison yet
+
+### Iteration next move
+
+- Expand `input/style_profile_cases.csv` to 50-100 real examples
+- Run A/B comparison with and without Document Profile
+- Track whether `style` edit reasons decrease in human review
+
+---
+
 ## Template for future entries
 
 ### Iteration N — short name

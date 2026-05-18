@@ -38,7 +38,9 @@ def main():
 
     output_fields = [
         "id", "source_text", "final_translation", "status",
+        "doc_type", "tone", "profile_confidence", "profile_source",
         "iterations", "critical_count", "warning_count",
+        "force_submitted",
         "human_label", "edit_reason", "human_revised_translation",
     ]
 
@@ -59,7 +61,12 @@ def main():
                 "iterations": 0,
                 "status": None,
             }
-            result = agent.run(source_text)
+            result = agent.run(
+                source_text,
+                task_id=sid,
+                doc_type=row.get("doc_type", ""),
+                metadata=row,
+            )
             result["id"] = sid
             result["human_label"] = ""
             result["edit_reason"] = ""
@@ -83,9 +90,14 @@ def main():
                 "source_text": source_text,
                 "final_translation": "",
                 "status": "failed",
+                "doc_type": "",
+                "tone": "",
+                "profile_confidence": "",
+                "profile_source": "",
                 "iterations": 0,
                 "critical_count": 0,
                 "warning_count": 0,
+                "force_submitted": False,
                 "human_label": "",
                 "edit_reason": "",
                 "human_revised_translation": "",

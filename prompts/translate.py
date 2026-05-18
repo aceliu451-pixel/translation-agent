@@ -1,5 +1,7 @@
 # prompts/translate.py
 
+from document_profile import format_document_profile
+
 TRANSLATE_SYSTEM = """You are a senior technical localization specialist translating Chinese product documentation into English for international users.
 
 ## Mission
@@ -37,6 +39,16 @@ Bad-vs-good reminders from real review patterns:
   Good: When configuring load balancing, specify ...
 - Bad: Containerized deployment requires ..., then using an orchestration tool ...
   Good: Containerized deployment requires ... . Then use an orchestration tool ...
+- Bad: instances enter the Retention Period
+  Good: instances enter the retention period
+- Bad: prevent the entire Build from failing due to a Transient Fault
+  Good: prevent the entire build from failing due to a transient fault
+- Bad: explicitly record the Intermediate State at each step
+  Good: explicitly record the intermediate state at each step
+- Bad: The Log Collection Agent runs as a Daemon
+  Good: The log collection agent runs as a daemon
+- Bad: using a containerized test runner across different Submits
+  Good: using a containerized test runner across different commits
 
 1. Restore the real technical logic of the source.
    - Make implicit subjects explicit when English requires them.
@@ -97,9 +109,14 @@ def build_translate_prompt(
     source_text: str,
     glossary_hits: dict,
     tm_match: dict,
+    document_profile=None,
+    qa_constraints: str = "",
 ) -> str:
     glossary_text = _format_glossary_hits(glossary_hits)
     tm_text = _format_tm_match(tm_match)
+    profile_text = format_document_profile(document_profile)
+
+    constraints_section = f"\n{qa_constraints}" if qa_constraints.strip() else ""
 
     prompt = f"""## Source (Chinese)
 {source_text}
@@ -110,6 +127,8 @@ def build_translate_prompt(
 ## Translation Memory reference
 {tm_text}
 
+## Document Profile
+{profile_text}{constraints_section}
 ## Translation instructions
 Translate the source into polished English technical documentation.
 
@@ -121,6 +140,7 @@ Before writing the final translation, silently do the following:
 - avoid unnecessary title-style capitalization for common nouns in normal prose
 - avoid unnecessarily forceful wording such as `you must` unless the source clearly requires it
 - keep the translation memory style only when it clearly fits this source
+- make the wording match the Document Profile type, tone, and style rules
 - keep the glossary as the highest-priority terminology constraint
 - if a term is not confirmed by glossary or TM, prefer a neutral, standard documentation term over a risky specific choice
 

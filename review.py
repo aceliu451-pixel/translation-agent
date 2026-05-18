@@ -1,10 +1,20 @@
 import argparse
 import csv
+import difflib
+import json
 import os
 from datetime import datetime
 
+from review_feedback import (
+    RULE_SUGGESTIONS_PATH,
+    analyze_review_feedback,
+    append_rule_suggestions,
+)
+
 TM_PATH = os.path.join(os.path.dirname(__file__), "data", "tm.csv")
 STATS_PATH = os.path.join(os.path.dirname(__file__), "output", "review_stats.csv")
+PROMPT_DIFF_LOG_PATH = os.path.join(os.path.dirname(__file__), "data", "prompt_diff_log.jsonl")
+QA_MISSED_LOG_PATH = os.path.join(os.path.dirname(__file__), "data", "qa_missed_log.jsonl")
 VALID_LABELS = {"publishable", "publishable_with_polish", "needs_fix"}
 
 
@@ -32,7 +42,9 @@ def normalize_label(row: dict) -> str:
 
 
 def process_review_rows(rows: list, domain_map: dict) -> tuple:
-    """Process reviewed rows. Returns (tm_entries, stats_dict)."""
+    """Process reviewed rows. Returns (tm_entries, stats_dict).
+    Side effects: appends to prompt_diff_log.jsonl and qa_missed_log.jsonl.
+    """
     total = len(rows)
     publishable = 0
     publishable_with_polish = 0
@@ -46,6 +58,8 @@ def process_review_rows(rows: list, domain_map: dict) -> tuple:
         source_text = row.get("source_text", "")
         agent_translation = row.get("final_translation", "")
         domain = domain_map.get(str(row.get("id", "")), "general")
+        task_id = str(row.get("id", ""))
+        force_submitted = str(row.get("force_submitted", "")).lower() in ("true", "1", "yes")
 
         if not label:
             unlabeled += 1
@@ -59,16 +73,45 @@ def process_review_rows(rows: list, domain_map: dict) -> tuple:
                 "domain": domain,
                 "match_score": "1.0",
             })
+            # No human revision on publishable rows — no diff to log
             continue
 
         if label == "publishable_with_polish":
             publishable_with_polish += 1
+            final_target = human_revised if human_revised else agent_translation
             tm_entries.append({
                 "source": source_text,
-                "target": human_revised if human_revised else agent_translation,
+                "target": final_target,
                 "domain": domain,
                 "match_score": "1.0",
             })
+            # Prompt diff log: human made a revision
+            if human_revised and human_revised != agent_translation:
+                append_prompt_diff_log(
+                    log_path=PROMPT_DIFF_LOG_PATH,
+                    task_id=task_id,
+                    source_text=source_text,
+                    auto_translation=agent_translation,
+                    human_revision=human_revised,
+                    doc_type=row.get("doc_type", ""),
+                    edit_reason=row.get("edit_reason", ""),
+                )
+                append_review_rule_suggestions(
+                    task_id=task_id,
+                    source_text=source_text,
+                    auto_translation=agent_translation,
+                    human_revision=human_revised,
+                    doc_type=row.get("doc_type", ""),
+                    edit_reason=row.get("edit_reason", ""),
+                )
+                # QA missed log: rule QA let this through but human still revised
+                if force_submitted:
+                    append_qa_missed_log(
+                        log_path=QA_MISSED_LOG_PATH,
+                        task_id=task_id,
+                        auto=agent_translation,
+                        human=human_revised,
+                    )
             continue
 
         if label == "needs_fix":
@@ -154,6 +197,90 @@ def write_review_stats(stats: dict):
         if not stats_exists:
             writer.writeheader()
         writer.writerow(stats)
+
+
+def _diff_summary(auto: str, human: str) -> str:
+    """Generate a compact unified-diff summary between two strings."""
+    auto_lines = auto.splitlines(keepends=True)
+    human_lines = human.splitlines(keepends=True)
+    diff = list(difflib.unified_diff(auto_lines, human_lines, lineterm=""))
+    return "".join(diff) if diff else ""
+
+
+def _infer_error_category(auto: str, human: str) -> str:
+    """Heuristically infer the error category from the diff."""
+    import re
+    diff = _diff_summary(auto, human)
+    if re.search(r'\{[^{}]+\}|\{\{[^{}]+\}\}|%[sd]|\$\([^)]+\)', diff):
+        return "UI Format"
+    if re.search(r'```', diff):
+        return "UI Format"
+    if re.search(r'\b(WARNING|CAUTION|NOTE|DANGER)\b', diff):
+        return "UI Format"
+    return "Terminology"
+
+
+def append_prompt_diff_log(
+    log_path: str,
+    task_id: str,
+    source_text: str,
+    auto_translation: str,
+    human_revision: str,
+    doc_type: str = "",
+    edit_reason: str = "",
+) -> None:
+    """Append one prompt diff record to the JSONL log (create if absent)."""
+    os.makedirs(os.path.dirname(log_path), exist_ok=True)
+    record = {
+        "task_id": task_id,
+        "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "source_text": source_text,
+        "doc_type": doc_type,
+        "edit_reason": edit_reason,
+        "auto_translation": auto_translation,
+        "human_revision": human_revision,
+        "diff_summary": _diff_summary(auto_translation, human_revision),
+    }
+    with open(log_path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+def append_review_rule_suggestions(
+    task_id: str,
+    source_text: str,
+    auto_translation: str,
+    human_revision: str,
+    doc_type: str = "",
+    edit_reason: str = "",
+) -> int:
+    suggestions = analyze_review_feedback(
+        task_id=task_id,
+        source_text=source_text,
+        auto_translation=auto_translation,
+        human_revision=human_revision,
+        doc_type=doc_type,
+        edit_reason=edit_reason,
+    )
+    return append_rule_suggestions(RULE_SUGGESTIONS_PATH, suggestions)
+
+
+def append_qa_missed_log(
+    log_path: str,
+    task_id: str,
+    auto: str,
+    human: str,
+) -> None:
+    """Append one QA missed record to the JSONL log (create if absent)."""
+    os.makedirs(os.path.dirname(log_path), exist_ok=True)
+    record = {
+        "task_id": task_id,
+        "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "error_category": _infer_error_category(auto, human),
+        "auto": auto,
+        "human": human,
+    }
+    with open(log_path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
 def run_review(translated_path: str, source_path: str):

@@ -2,6 +2,8 @@
 
 import json
 
+from document_profile import format_document_profile
+
 QUALITY_CHECK_SYSTEM = """
 You are a senior technical localization QA specialist.
 Your job is to audit an English translation of Chinese technical documentation.
@@ -26,6 +28,9 @@ If no issues are found, output: []
 ## Glossary (must be followed exactly)
 {glossary}
 
+## Document Profile
+{document_profile}
+
 ---
 
 ## Dimension 1: Terminology
@@ -37,11 +42,14 @@ Flag any term that:
 - Uses a suspicious domain term choice that is likely semantically wrong in context, even if the term is not explicitly listed in the glossary
 - Uses inconsistent or unnecessary title-style capitalization for common technical nouns in normal prose
   (Exception: official product names, UI labels, and exact glossary forms)
+  HIGH RISK: This is one of the most frequent translation errors. Common nouns that describe general concepts
+  (such as retention period, peering connection, daemon, credentials, build, transient fault, intermediate state)
+  must NOT be capitalized unless they are official product names or UI labels.
 
 Severity:
 - glossary mismatch or omission -> "critical"
 - likely semantically wrong domain term -> "critical"
-- capitalization inconsistency for common nouns -> "warning"
+- capitalization of common nouns that are not product names or UI labels -> "critical"
 
 ---
 
@@ -116,6 +124,9 @@ Check against English technical documentation standards:
 - Sentence longer than 25 words without clear reason -> "warning"
 - Unnecessarily forceful instruction tone in descriptive documentation, such as `you must`, when the source does not clearly express a hard requirement -> "warning"
 - Unnecessary capitalization of common nouns in normal prose -> "warning"
+- Translation style does not match the Document Profile type, tone, and style rules -> "warning"
+- For `warning_notice`, weakening risk, failure, irreversibility, or hard requirements -> "critical"
+- For `api_reference`, rewriting field names, parameter names, literal values, or types -> "critical"
 
 ---
 
@@ -214,16 +225,66 @@ Output:
     "problematic_text": "then using an orchestration tool to create"
   }}
 ]
+
+### Example 6 — multiple unnecessary capitalizations
+
+Source: 按量付费实例在欠费后会进入保留期，保留期内实例停止运行但数据保留。
+Translation: Pay-as-you-go instances enter the Retention Period after their account becomes overdue. During the Retention Period, the instances are stopped but Data Retention is maintained.
+Glossary: {{"按量计费": "Pay-as-you-go"}}
+
+Output:
+[
+  {{
+    "type": "terminology",
+    "severity": "critical",
+    "description": "'Retention Period'是普通技术概念，不是产品名称或界面标签，在正文中不应大写",
+    "suggestion": "Pay-as-you-go instances enter the retention period after their account becomes overdue. During the retention period, the instances are stopped but the data is retained.",
+    "problematic_text": "Retention Period"
+  }},
+  {{
+    "type": "terminology",
+    "severity": "critical",
+    "description": "'Data Retention'是普通技术概念，不是产品名称或界面标签，在正文中不应大写",
+    "suggestion": "...but the data is retained.",
+    "problematic_text": "Data Retention"
+  }}
+]
+
+### Example 7 — capitalization of infrastructure terms
+
+Source: 流水线在拉取依赖时如果遇到网络波动，可以配置重试策略避免因瞬时故障导致整个构建失败。
+Translation: If a pipeline encounters network jitter while pulling dependencies, you can configure a retry policy to prevent the entire Build from failing due to a Transient Fault.
+Glossary: {{}}
+
+Output:
+[
+  {{
+    "type": "terminology",
+    "severity": "critical",
+    "description": "'Build'是普通技术名词（构建），在正文中不应大写，除非指代具体产品名或界面标签",
+    "suggestion": "...to prevent the entire build from failing due to a transient fault.",
+    "problematic_text": "Build"
+  }},
+  {{
+    "type": "terminology",
+    "severity": "critical",
+    "description": "'Transient Fault'是普通技术概念（瞬时故障），在正文中不应大写",
+    "suggestion": "...due to a transient fault.",
+    "problematic_text": "Transient Fault"
+  }}
+]
 """
 
 
 def build_quality_check_prompt(
     source_text: str,
     translation: str,
-    glossary: dict
+    glossary: dict,
+    document_profile=None,
 ) -> str:
     return QUALITY_CHECK_PROMPT.format(
         source_text=source_text,
         translation=translation,
-        glossary=json.dumps(glossary, ensure_ascii=False, indent=2)
+        glossary=json.dumps(glossary, ensure_ascii=False, indent=2),
+        document_profile=format_document_profile(document_profile),
     )

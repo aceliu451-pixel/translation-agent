@@ -3,9 +3,14 @@ import os
 from openai import OpenAI
 from dotenv import load_dotenv
 
+from tools.term_assets import append_term_review_queue
+
 load_dotenv()
 
 GLOSSARY_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "glossary.json")
+TERM_REVIEW_QUEUE_PATH = os.path.join(
+    os.path.dirname(__file__), "..", "data", "term_review_queue.csv"
+)
 
 client = OpenAI(
     api_key=os.getenv("OPENAI_API_KEY"),
@@ -86,6 +91,25 @@ def write_to_glossary(term: str, translation: str, confidence: str, glossary_pat
         print(f"   📝 新术语写入 glossary.json：{term} → {translation} ({confidence})")
 
 
+def queue_for_review(
+    term: str,
+    translation: str,
+    confidence: str,
+    source: str,
+    reason: str,
+):
+    queued = append_term_review_queue(
+        queue_path=TERM_REVIEW_QUEUE_PATH,
+        term=term,
+        suggested_translation=translation,
+        confidence=confidence,
+        lookup_source=source,
+        reason=reason,
+    )
+    if queued:
+        print(f"   🧾 已加入术语人工确认队列：{term} → {translation}")
+
+
 def term_lookup(terms: list[str], glossary_path: str = None) -> dict:
     """
     Look up unknown terms and write back to glossary.
@@ -114,9 +138,23 @@ def term_lookup(terms: list[str], glossary_path: str = None) -> dict:
         elif confidence == "medium":
             found[term] = translation
             write_to_glossary(term, translation, confidence, glossary_path)
+            queue_for_review(
+                term=term,
+                translation=translation,
+                confidence=confidence,
+                source=source,
+                reason="medium-confidence lookup written with confirmation marker",
+            )
         else:
             # low confidence: use this time only, don't write back
             low_confidence[term] = translation
+            queue_for_review(
+                term=term,
+                translation=translation,
+                confidence=confidence,
+                source=source,
+                reason="low-confidence lookup not written to glossary",
+            )
             print(f"   ⚠️ 低置信度，不写入 glossary.json，仅当次使用")
 
     return {"found": found, "not_found": not_found, "low_confidence": low_confidence}

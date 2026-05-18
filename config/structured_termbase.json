@@ -1,0 +1,1327 @@
+{
+  "AI应用": {
+    "preferred": "AI application",
+    "forbidden": [
+      "AI app",
+      "AI solution"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "API": {
+    "preferred": "API",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "CI": {
+    "preferred": "Continuous Integration",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "GPU": {
+    "preferred": "GPU",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "GPU利用率": {
+    "preferred": "GPU utilization",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "VPC": {
+    "preferred": "Virtual Private Cloud",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "上下文": {
+    "preferred": "context",
+    "forbidden": [
+      "surrounding text"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "中间状态": {
+    "preferred": "Intermediate State",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "主分支": {
+    "preferred": "main branch",
+    "forbidden": [
+      "master branch",
+      "primary branch",
+      "trunk branch"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "交叉审核": {
+    "preferred": "Cross-review",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "medium",
+    "review_status": "pending_review",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "代码仓库": {
+    "preferred": "Code repository",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "代码扫描": {
+    "preferred": "code scanning",
+    "forbidden": [
+      "source scanning",
+      "code scan task"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "代码提交": {
+    "preferred": "code commit",
+    "forbidden": [
+      "code submission",
+      "commit code"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "代码评审": {
+    "preferred": "Code review",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "伸缩动作": {
+    "preferred": "scaling action",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "伸缩活动": {
+    "preferred": "scaling activity",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "低频访问层": {
+    "preferred": "Infrequent Access Tier",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "依赖": {
+    "preferred": "dependency",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "依赖冲突错误": {
+    "preferred": "dependency conflict error",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "保留期": {
+    "preferred": "Retention Period",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "健康检查": {
+    "preferred": "Health check",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "健康检查策略": {
+    "preferred": "Health Check Policy",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "入站规则": {
+    "preferred": "inbound rule",
+    "forbidden": [
+      "incoming rule",
+      "inbound policy"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "冷却时间": {
+    "preferred": "Cooldown period",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "冷数据": {
+    "preferred": "cold data",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "凭据": {
+    "preferred": "Credential",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "出站规则": {
+    "preferred": "outbound rule",
+    "forbidden": [
+      "outgoing rule",
+      "outbound policy"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "分支保护规则": {
+    "preferred": "branch protection rule",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "分类任务": {
+    "preferred": "Classification Task",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "协议类型": {
+    "preferred": "Protocol Type",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "单元测试": {
+    "preferred": "unit testing",
+    "forbidden": [
+      "module testing",
+      "unit test suite"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "召回质量": {
+    "preferred": "recall quality",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "medium",
+    "review_status": "pending_review",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "可用区": {
+    "preferred": "availability zone",
+    "forbidden": [
+      "available zone",
+      "AZ zone"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "可追溯性": {
+    "preferred": "Traceability",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "合并": {
+    "preferred": "Merge",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "后端服务器组": {
+    "preferred": "Backend Server Group",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "medium",
+    "review_status": "pending_review",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "向量数据库": {
+    "preferred": "vector database",
+    "forbidden": [
+      "vector DB",
+      "embedding database"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "向量检索": {
+    "preferred": "vector search",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "命名空间": {
+    "preferred": "namespace",
+    "forbidden": [
+      "name space",
+      "name-space"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "噪声": {
+    "preferred": "Noise",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "垂直领域": {
+    "preferred": "vertical",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "多步任务": {
+    "preferred": "multi-step task",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "大模型": {
+    "preferred": "Large model",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "大语言模型": {
+    "preferred": "large language model",
+    "forbidden": [
+      "big language model",
+      "LLM model"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "存储成本": {
+    "preferred": "storage cost",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "存活检查": {
+    "preferred": "liveness probe",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "学习率": {
+    "preferred": "learning rate",
+    "forbidden": [
+      "study rate",
+      "learn rate"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "守护进程": {
+    "preferred": "Daemon",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "安全组": {
+    "preferred": "security group",
+    "forbidden": [
+      "firewall group",
+      "security zone"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "实例": {
+    "preferred": "instance",
+    "forbidden": [
+      "virtual machine",
+      "server instance",
+      "node"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "容器": {
+    "preferred": "container",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "容器化": {
+    "preferred": "containerization",
+    "forbidden": [
+      "dockerization"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "密钥": {
+    "preferred": "Key",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "对等连接": {
+    "preferred": "Peering Connection",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "对象存储": {
+    "preferred": "object storage",
+    "forbidden": [
+      "blob storage",
+      "file storage"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "小模型": {
+    "preferred": "small model",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "就绪检查": {
+    "preferred": "readiness probe",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "嵌入模型": {
+    "preferred": "embedding model",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "工作负载": {
+    "preferred": "workload",
+    "forbidden": [
+      "work load",
+      "task load"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "并发请求": {
+    "preferred": "concurrent requests",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "应用": {
+    "preferred": "Application",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "引用准确性": {
+    "preferred": "Reference Accuracy",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "medium",
+    "review_status": "pending_review",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "弹性伸缩": {
+    "preferred": "auto scaling",
+    "forbidden": [
+      "elastic scaling",
+      "autoscaling",
+      "auto-scaling"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "弹性公网IP": {
+    "preferred": "Elastic IP Address",
+    "forbidden": [
+      "elastic IP",
+      "public IP address",
+      "EIP address"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "微调": {
+    "preferred": "fine-tuning",
+    "forbidden": [
+      "fine tuning",
+      "finetuning"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "批处理": {
+    "preferred": "batch processing",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "持续交付": {
+    "preferred": "continuous delivery",
+    "forbidden": [
+      "continuous-delivery",
+      "CD delivery"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "持续集成": {
+    "preferred": "continuous integration",
+    "forbidden": [
+      "continuous-integration",
+      "CI integration"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "按量计费": {
+    "preferred": "pay-as-you-go",
+    "forbidden": [
+      "pay as you go"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "授权对象": {
+    "preferred": "Principal",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "接口": {
+    "preferred": "interface",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "控制台": {
+    "preferred": "console",
+    "forbidden": [
+      "control panel",
+      "admin panel",
+      "management portal"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "推理": {
+    "preferred": "inference",
+    "forbidden": [
+      "deduction"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "提交": {
+    "preferred": "Submit",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "提示词": {
+    "preferred": "prompt",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "提示词工程": {
+    "preferred": "prompt engineering",
+    "forbidden": [
+      "cue engineering",
+      "hint engineering"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "操作": {
+    "preferred": "Operation",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "数据": {
+    "preferred": "data",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "数据保留": {
+    "preferred": "Data Retention",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "文档前半部分信息": {
+    "preferred": "first part of the document",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "medium",
+    "review_status": "pending_review",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "文档片段": {
+    "preferred": "document fragment",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "断点恢复": {
+    "preferred": "Checkpoint and Restart",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "新版本": {
+    "preferred": "new version",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "日志采集组件": {
+    "preferred": "Log Collection Agent",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "智能体": {
+    "preferred": "Agent",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "服务": {
+    "preferred": "service",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "服务网格": {
+    "preferred": "service mesh",
+    "forbidden": [
+      "service grid",
+      "microservice mesh"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "构建": {
+    "preferred": "Build",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "构建任务": {
+    "preferred": "build task",
+    "forbidden": [
+      "compilation task",
+      "build job"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "标注噪声": {
+    "preferred": "label noise",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "标注数据集": {
+    "preferred": "labeled dataset",
+    "forbidden": [
+      "annotated dataset",
+      "tagged dataset"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "标签": {
+    "preferred": "Tag",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "检索增强生成": {
+    "preferred": "retrieval-augmented generation",
+    "forbidden": [
+      "retrieval augmented generation",
+      "RAG generation"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "模型": {
+    "preferred": "model",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "模型蒸馏": {
+    "preferred": "Model Distillation",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "流水线": {
+    "preferred": "pipeline",
+    "forbidden": [
+      "workflow pipeline",
+      "pipe line"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "流量": {
+    "preferred": "traffic",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "测试": {
+    "preferred": "test",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "版本管理": {
+    "preferred": "version control",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "特定任务": {
+    "preferred": "specific task",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "生产环境": {
+    "preferred": "production environment",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "生命周期规则": {
+    "preferred": "lifecycle rule",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "监听端口": {
+    "preferred": "listening port",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "瞬时故障": {
+    "preferred": "Transient Fault",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "示例": {
+    "preferred": "Example",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "私网": {
+    "preferred": "private network",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "端口范围": {
+    "preferred": "port range",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "系统": {
+    "preferred": "system",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "续费": {
+    "preferred": "renew",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "编排工具": {
+    "preferred": "orchestration tool",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "网络波动": {
+    "preferred": "network jitter",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "medium",
+    "review_status": "pending_review",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "网络流量": {
+    "preferred": "network traffic",
+    "forbidden": [
+      "network flow",
+      "data traffic"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "自然月": {
+    "preferred": "calendar month",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "节点": {
+    "preferred": "node",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "虚拟防火墙": {
+    "preferred": "virtual firewall",
+    "forbidden": [
+      "virtual wall",
+      "software firewall"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "表现": {
+    "preferred": "Performance",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "训练轮次": {
+    "preferred": "training epoch",
+    "forbidden": [
+      "training round",
+      "train epoch"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "语义化版本号": {
+    "preferred": "Semantic Versioning",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "语义表达能力": {
+    "preferred": "semantic expressiveness",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "medium",
+    "review_status": "pending_review",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "负载均衡": {
+    "preferred": "load balancing",
+    "forbidden": [
+      "load balance",
+      "load-balancing"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "资源": {
+    "preferred": "resource",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "超参数": {
+    "preferred": "hyperparameter",
+    "forbidden": [
+      "hyper parameter",
+      "hyper-parameter"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "路由": {
+    "preferred": "routing",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "输入模板": {
+    "preferred": "input template",
+    "forbidden": [
+      "input pattern",
+      "entry template"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "输出分布": {
+    "preferred": "output distribution",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "部署": {
+    "preferred": "deployment",
+    "forbidden": [
+      "rollout",
+      "push to production"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "配置文件": {
+    "preferred": "configuration file",
+    "forbidden": [
+      "settings file",
+      "config doc"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "释放": {
+    "preferred": "Release",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "重试策略": {
+    "preferred": "retry policy",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "镜像仓库": {
+    "preferred": "container registry",
+    "forbidden": [
+      "image repository",
+      "docker registry",
+      "image registry"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "阶梯计费规则": {
+    "preferred": "tiered pricing rules",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  },
+  "集群": {
+    "preferred": "cluster",
+    "forbidden": [
+      "server farm",
+      "compute farm"
+    ],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary+rule_termbase",
+    "case_sensitive": false
+  },
+  "零停机发布": {
+    "preferred": "Zero-downtime deployment",
+    "forbidden": [],
+    "domain": "general",
+    "confidence": "confirmed",
+    "review_status": "confirmed",
+    "source": "glossary",
+    "case_sensitive": false
+  }
+}

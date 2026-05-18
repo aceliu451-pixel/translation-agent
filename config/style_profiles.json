@@ -1,0 +1,118 @@
+{
+  "how_to_guide": {
+    "tone": "direct_instructional",
+    "risk_level": "medium",
+    "keywords": [
+      "配置",
+      "单击",
+      "点击",
+      "选择",
+      "输入",
+      "执行",
+      "运行",
+      "创建",
+      "删除",
+      "启用",
+      "禁用",
+      "设置",
+      "指定",
+      "确认后"
+    ],
+    "style_rules": [
+      "Use imperative wording for direct user actions.",
+      "Keep procedural steps concise and action-oriented.",
+      "Do not over-explain concepts unless the source does so."
+    ]
+  },
+  "api_reference": {
+    "tone": "precise_reference",
+    "risk_level": "high",
+    "keywords": [
+      "参数",
+      "字段",
+      "返回值",
+      "类型",
+      "默认值",
+      "取值",
+      "枚举",
+      "请求",
+      "响应",
+      "接口",
+      "API"
+    ],
+    "style_rules": [
+      "Preserve parameter names, field names, types, placeholders, and literals.",
+      "Use short, precise descriptions.",
+      "Do not rewrite API field semantics into broad marketing language."
+    ]
+  },
+  "warning_notice": {
+    "tone": "risk_preserving",
+    "risk_level": "high",
+    "keywords": [
+      "注意",
+      "警告",
+      "不可逆",
+      "不可恢复",
+      "无法恢复",
+      "风险",
+      "限制",
+      "禁止",
+      "必须",
+      "否则",
+      "失败",
+      "WARNING",
+      "CAUTION",
+      "DANGER",
+      "NOTE"
+    ],
+    "style_rules": [
+      "Preserve the warning strength and any hard requirements.",
+      "Do not soften risk, failure, irreversibility, or restriction wording.",
+      "Keep warning labels such as WARNING, CAUTION, NOTE, and DANGER unchanged."
+    ]
+  },
+  "release_note": {
+    "tone": "concise_change_log",
+    "risk_level": "medium",
+    "keywords": [
+      "新增",
+      "修复",
+      "优化",
+      "变更",
+      "废弃",
+      "升级",
+      "发布",
+      "版本",
+      "兼容",
+      "回滚"
+    ],
+    "style_rules": [
+      "Describe changes concisely.",
+      "Prefer outcome-focused wording for fixes, additions, and deprecations.",
+      "Avoid adding implementation details that are not in the source."
+    ]
+  },
+  "concept": {
+    "tone": "explanatory",
+    "risk_level": "medium",
+    "keywords": [
+      "用于",
+      "是指",
+      "是一种",
+      "通过",
+      "原理",
+      "架构",
+      "能力",
+      "基础",
+      "概念",
+      "支持",
+      "包括"
+    ],
+    "style_rules": [
+      "Use explanatory documentation tone.",
+      "Avoid unnecessary imperative wording unless the source gives an instruction.",
+      "Prioritize clear cause-effect and concept relationships."
+    ]
+  }
+}

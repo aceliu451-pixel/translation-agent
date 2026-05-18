@@ -1,0 +1,31 @@
+task_id,source,translation,expected_pass,expected_error_type
+A-001,欢迎，{user}！您有 {count} 条未读消息。,"Welcome, {user}! You have {count} unread messages.",true,null
+A-002,请输入 %s 以完成身份验证。,Enter %s to complete identity verification.,true,null
+A-003,$(var) 已成功保存，请刷新页面。,$(var) has been saved successfully. Please refresh the page.,true,null
+A-004,当前共有 {count} 个实例在运行。,There are currently {count} instances running.,true,null
+A-005,集群 {cluster_id} 中的命名空间 {ns_name} 已创建。,Namespace {ns_name} has been created in cluster {cluster_id}.,true,null
+A-006,您好，{user}，您的账户余额为 {amount} 元。,"Hello, your account balance is {amount}.",false,UI Format
+A-007,当前安全组中有 {count} 条入站规则。,The security group currently has 条数 inbound rules.,false,UI Format
+A-008,请输入 %s 和 %d 完成配置。,Please enter the configuration parameters.,false,UI Format
+A-009,请将镜像推送到镜像仓库 $(registry)。,Push the image to the image repository $(registry).,false,Terminology
+A-010,实例 {instance_id} 已迁移到可用区 {zone}。,Server instance {instance_id} has been migrated to available zone {zone}.,false,Terminology
+B-001,本节介绍如何通过控制台管理安全组。,This section describes how to manage security groups in the console.,true,null
+B-002,弹性伸缩可根据流量自动调整集群中的实例数量。,Auto scaling automatically adjusts the number of instances in the cluster based on traffic.,true,null
+B-003,检索增强生成技术将大语言模型与向量数据库结合，提升推理准确性。,Retrieval-augmented generation combines large language models with vector databases to improve inference accuracy.,true,null
+B-004,持续集成流水线在代码提交后自动触发单元测试和构建任务。,The continuous integration pipeline automatically triggers unit testing and a build task after a code commit.,true,null
+B-005,您可以在控制台中创建命名空间并将工作负载发布到指定可用区。,You can create a namespace in the console and publish workloads to a specified availability zone.,true,null
+B-006,负载均衡器将网络流量均匀分发到各个实例。,The load balance distributes network traffic evenly across all instances.,false,Terminology
+B-007,大语言模型的微调过程需要准备高质量的标注数据集。,The fine tuning process for large language models requires preparing a high-quality labeled dataset.,false,Terminology
+B-008,将镜像推送到镜像仓库后，通过编排工具在集群中创建工作负载。,"After pushing the image to the image registry, create workloads in the cluster using an orchestration tool.",false,Terminology
+B-009,集群 {cluster_id} 中当前运行的实例数为 {count}。,The number of instances currently running in the cluster is {count}.,false,UI Format
+B-010,安全组 %s 的入站规则已更新，出站规则保持不变。,The inbound rules of the security group have been updated; the outbound rules remain unchanged.,false,UI Format
+C-001,**注意**：删除集群前，请备份所有数据。,**Note**: Back up all data before deleting the cluster.,true,null
+C-002,使用 `kubectl apply` 命令在集群中创建工作负载。,Use the `kubectl apply` command to create workloads in the cluster.,true,null
+C-003,## 配置安全组：安全组是实例级别的虚拟防火墙，用于控制网络流量。,## Configure Security Groups: A security group is a virtual firewall at the instance level that controls network traffic.,true,null
+C-004,NOTE: 此操作不可逆，执行前请确认。,NOTE: This operation is irreversible. Confirm before proceeding.,true,null
+C-005,**步骤 1**：登录控制台，进入 **安全组** 页面。,**Step 1**: Log in to the console and go to the **Security Groups** page.,true,null
+C-006,请点击 **确认** 按钮完成操作。,Click the Confirm button to complete the operation.,false,UI Format
+C-007,**警告**：操作失败后，系统将 **自动回滚** 所有变更。,"**Warning**: After the operation fails, the system will automatically roll back all changes.",false,UI Format
+C-008,使用 `kubectl` 或 `helm` 工具完成集群配置。,Use kubectl or helm to complete the cluster configuration.,false,UI Format
+C-009,WARNING: 此操作将永久删除所有数据，且不可恢复。,This operation will permanently delete all data and cannot be recovered.,false,UI Format
+C-010,NOTE: 以下配置仅适用于弹性公网IP的按量计费模式。,Caution: The following configuration applies only to the pay-as-you-go billing mode for Elastic IP addresses.,false,UI Format

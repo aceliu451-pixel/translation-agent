@@ -28,6 +28,12 @@ def glossary_lookup(source_text: str, glossary: dict) -> dict:
         if zh_term in source_text:
             found[zh_term] = en_term
 
+    # Remove substring hits: if term A is a substring of a longer matched term B, drop A
+    hit_terms = list(found.keys())
+    for term in hit_terms:
+        if any(term != other and term in other for other in hit_terms):
+            del found[term]
+
     # Use LLM to extract technical terms from source text
     try:
         response = client.chat.completions.create(

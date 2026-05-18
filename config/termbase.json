@@ -1,0 +1,170 @@
+{
+  "实例": {
+    "preferred": "instance",
+    "forbidden": ["virtual machine", "server instance", "node"]
+  },
+  "集群": {
+    "preferred": "cluster",
+    "forbidden": ["server farm", "compute farm"]
+  },
+  "负载均衡": {
+    "preferred": "load balancing",
+    "forbidden": ["load balance", "load-balancing"]
+  },
+  "对象存储": {
+    "preferred": "object storage",
+    "forbidden": ["blob storage", "file storage"]
+  },
+  "可用区": {
+    "preferred": "availability zone",
+    "forbidden": ["available zone", "AZ zone"]
+  },
+  "弹性伸缩": {
+    "preferred": "auto scaling",
+    "forbidden": ["elastic scaling", "autoscaling", "auto-scaling"]
+  },
+  "安全组": {
+    "preferred": "security group",
+    "forbidden": ["firewall group", "security zone"]
+  },
+  "大语言模型": {
+    "preferred": "large language model",
+    "forbidden": ["big language model", "LLM model"]
+  },
+  "提示词工程": {
+    "preferred": "prompt engineering",
+    "forbidden": ["cue engineering", "hint engineering"]
+  },
+  "微调": {
+    "preferred": "fine-tuning",
+    "forbidden": ["fine tuning", "finetuning"]
+  },
+  "推理": {
+    "preferred": "inference",
+    "forbidden": ["deduction"]
+  },
+  "检索增强生成": {
+    "preferred": "retrieval-augmented generation",
+    "forbidden": ["retrieval augmented generation", "RAG generation"]
+  },
+  "向量数据库": {
+    "preferred": "vector database",
+    "forbidden": ["vector DB", "embedding database"]
+  },
+  "流水线": {
+    "preferred": "pipeline",
+    "forbidden": ["workflow pipeline", "pipe line"]
+  },
+  "部署": {
+    "preferred": "deployment",
+    "forbidden": ["rollout", "push to production"]
+  },
+  "容器化": {
+    "preferred": "containerization",
+    "forbidden": ["dockerization"]
+  },
+  "持续集成": {
+    "preferred": "continuous integration",
+    "forbidden": ["continuous-integration", "CI integration"]
+  },
+  "持续交付": {
+    "preferred": "continuous delivery",
+    "forbidden": ["continuous-delivery", "CD delivery"]
+  },
+  "镜像仓库": {
+    "preferred": "container registry",
+    "forbidden": ["image repository", "docker registry", "image registry"]
+  },
+  "控制台": {
+    "preferred": "console",
+    "forbidden": ["control panel", "admin panel", "management portal"]
+  },
+  "配置文件": {
+    "preferred": "configuration file",
+    "forbidden": ["settings file", "config doc"]
+  },
+  "工作负载": {
+    "preferred": "workload",
+    "forbidden": ["work load", "task load"]
+  },
+  "命名空间": {
+    "preferred": "namespace",
+    "forbidden": ["name space", "name-space"]
+  },
+  "弹性公网IP": {
+    "preferred": "Elastic IP Address",
+    "forbidden": ["elastic IP", "public IP address", "EIP address"]
+  },
+  "按量计费": {
+    "preferred": "pay-as-you-go",
+    "forbidden": ["pay as you go"]
+  },
+  "标注数据集": {
+    "preferred": "labeled dataset",
+    "forbidden": ["annotated dataset", "tagged dataset"]
+  },
+  "学习率": {
+    "preferred": "learning rate",
+    "forbidden": ["study rate", "learn rate"]
+  },
+  "训练轮次": {
+    "preferred": "training epoch",
+    "forbidden": ["training round", "train epoch"]
+  },
+  "超参数": {
+    "preferred": "hyperparameter",
+    "forbidden": ["hyper parameter", "hyper-parameter"]
+  },
+  "上下文": {
+    "preferred": "context",
+    "forbidden": ["surrounding text"]
+  },
+  "代码提交": {
+    "preferred": "code commit",
+    "forbidden": ["code submission", "commit code"]
+  },
+  "单元测试": {
+    "preferred": "unit testing",
+    "forbidden": ["module testing", "unit test suite"]
+  },
+  "代码扫描": {
+    "preferred": "code scanning",
+    "forbidden": ["source scanning", "code scan task"]
+  },
+  "构建任务": {
+    "preferred": "build task",
+    "forbidden": ["compilation task", "build job"]
+  },
+  "主分支": {
+    "preferred": "main branch",
+    "forbidden": ["master branch", "primary branch", "trunk branch"]
+  },
+  "入站规则": {
+    "preferred": "inbound rule",
+    "forbidden": ["incoming rule", "inbound policy"]
+  },
+  "出站规则": {
+    "preferred": "outbound rule",
+    "forbidden": ["outgoing rule", "outbound policy"]
+  },
+  "网络流量": {
+    "preferred": "network traffic",
+    "forbidden": ["network flow", "data traffic"]
+  },
+  "输入模板": {
+    "preferred": "input template",
+    "forbidden": ["input pattern", "entry template"]
+  },
+  "AI应用": {
+    "preferred": "AI application",
+    "forbidden": ["AI app", "AI solution"]
+  },
+  "服务网格": {
+    "preferred": "service mesh",
+    "forbidden": ["service grid", "microservice mesh"]
+  },
+  "虚拟防火墙": {
+    "preferred": "virtual firewall",
+    "forbidden": ["virtual wall", "software firewall"]
+  }
+}

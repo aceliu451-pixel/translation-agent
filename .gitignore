@@ -1,7 +1,14 @@
 .env
+.en
 .DS_Store
 output/
 data/tm.csv
 data/*.bak
+data/*_log.jsonl
+data/rule_suggestions.jsonl
+data/term_review_queue.csv
+eval/*-report.md
 __pycache__/
+.pytest_cache/
 *.pyc
+*.swp

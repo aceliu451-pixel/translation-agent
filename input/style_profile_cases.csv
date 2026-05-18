@@ -1,0 +1,16 @@
+id,source_text,expected_doc_type
+s01,安全组用于控制实例级别的网络流量。,concept
+s02,在控制台中选择实例，然后单击创建安全组。,how_to_guide
+s03,参数 instance_id 类型为 string，默认值为空。,api_reference
+s04,WARNING: 该操作不可逆，否则数据将被永久删除。,warning_notice
+s05,版本 2.1 新增批量导出功能，并修复登录失败问题。,release_note
+s06,大语言模型通过上下文窗口处理长文本。,concept
+s07,执行以下命令启动服务。,how_to_guide
+s08,字段 status 的取值包括 running 和 stopped。,api_reference
+s09,注意：删除后无法恢复。,warning_notice
+s10,本次发布优化了流水线构建速度并提升兼容性。,release_note
+s11,检索增强生成是一种结合向量检索和大语言模型的技术方案。,concept
+s12,输入项目名称后，点击确认完成创建。,how_to_guide
+s13,返回值 data.items 表示当前页的资源列表。,api_reference
+s14,禁止在生产环境中使用测试密钥。,warning_notice
+s15,该版本废弃旧版鉴权接口。,release_note

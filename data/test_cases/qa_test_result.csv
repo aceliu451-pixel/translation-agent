@@ -1,0 +1,31 @@
+task_id,expected_pass,actual_pass,expected_error_type,actual_error_type,constraints,match
+A-001,true,true,,,,true
+A-002,true,true,,,,true
+A-003,true,true,,,,true
+A-004,true,true,,,,true
+A-005,true,true,,,,true
+A-006,false,false,UI Format,UI Format,Placeholder integrity: '{user}' appears 1x in source but 0x in translation,true
+A-007,false,false,UI Format,UI Format,Placeholder integrity: '{count}' appears 1x in source but 0x in translation,true
+A-008,false,false,UI Format,UI Format,Placeholder integrity: '%s' appears 1x in source but 0x in translation | Placeholder integrity: '%d' appears 1x in source but 0x in translation,true
+A-009,false,false,Terminology,Terminology,Terminology: '镜像仓库' must be translated as 'container registry'; not found in translation | Forbidden term: 'image repository' used for '镜像仓库'; use 'container registry' instead,true
+A-010,false,false,Terminology,Terminology,Forbidden term: 'server instance' used for '实例'; use 'instance' instead | Forbidden term: 'available zone' used for '可用区'; use 'availability zone' instead,true
+B-001,true,true,,,,true
+B-002,true,true,,,,true
+B-003,true,true,,,,true
+B-004,true,true,,,,true
+B-005,true,true,,,,true
+B-006,false,false,Terminology,Terminology,Forbidden term: 'load balance' used for '负载均衡'; use 'load balancing' instead,true
+B-007,false,false,Terminology,Terminology,Terminology: '微调' must be translated as 'fine-tuning'; not found in translation | Forbidden term: 'fine tuning' used for '微调'; use 'fine-tuning' instead,true
+B-008,false,false,Terminology,Terminology,Terminology: '镜像仓库' must be translated as 'container registry'; not found in translation | Forbidden term: 'image registry' used for '镜像仓库'; use 'container registry' instead,true
+B-009,false,false,UI Format,UI Format,Placeholder integrity: '{cluster_id}' appears 1x in source but 0x in translation,true
+B-010,false,false,UI Format,UI Format,Placeholder integrity: '%s' appears 1x in source but 0x in translation,true
+C-001,true,true,,,,true
+C-002,true,true,,,,true
+C-003,true,true,,,,true
+C-004,true,true,,,,true
+C-005,true,true,,,,true
+C-006,false,false,UI Format,UI Format,"Format: Markdown marker count mismatch (source 2, translation 0)",true
+C-007,false,false,UI Format,UI Format,"Format: Markdown marker count mismatch (source 4, translation 2)",true
+C-008,false,false,UI Format,UI Format,"Format: Markdown marker count mismatch (source 4, translation 0)",true
+C-009,false,false,UI Format,UI Format,Format: admonition keyword 'WARNING' missing from translation,true
+C-010,false,false,UI Format,UI Format,Format: admonition keyword 'NOTE' missing from translation,true
